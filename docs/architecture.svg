@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="858" viewBox="0 0 740 858" role="img" aria-labelledby="title description">
+  <title id="title">Evaluating a RAG agent before deployment · Architecture and data flow</title>
+  <desc id="description">User query → TF-IDF retriever. Corpus with source IDs → TF-IDF retriever. TF-IDF retriever → Grounded answer with inline citations (scores &gt;= threshold). TF-IDF retriever → Refusal (nothing relevant). 20 scenarios 4 categories → Eval harness. Grounded answer with inline citations → Eval harness. Refusal → Eval harness. Eval harness → Deploy gate. Deploy gate → exit 0: cleared to deploy (all thresholds pass). Deploy gate → exit 1: fix before deploying (any category fails).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="738" height="856" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="281" width="670" height="387.99" rx="17"/>
+    <g class="gray"><path d="M189.67,72.21 C200.33,84.56 212.6,98.78 223.97,111.95" class="edge-bg"/><path d="M189.67,72.21 C200.33,84.56 212.6,98.78 223.97,111.95" class="edge"/><polygon class="arrow" points="226.68,109.57 230.68,119.72 221.22,114.28"/></g>
+    <g class="gray"><path d="M331.45,76.34 C321.54,87.71 310.55,100.3 300.3,112.06" class="edge-bg"/><path d="M331.45,76.34 C321.54,87.71 310.55,100.3 300.3,112.06" class="edge"/><polygon class="arrow" points="303.21,114.21 293.73,119.6 297.78,109.47"/></g>
+    <g class="gray"><path d="M229.33,191.43 C223.4,198.53 217.63,206.23 213,214 191.38,250.22 175.13,295.26 164.71,329.28" class="edge-bg"/><path d="M229.33,191.43 C223.4,198.53 217.63,206.23 213,214 191.38,250.22 175.13,295.26 164.71,329.28" class="edge"/><polygon class="arrow" points="168.24,330.04 161.85,338.89 161.33,327.99"/></g>
+    <g class="gray"><path d="M303.51,191.29 C310.38,198.23 316.92,205.92 322,214 345.05,250.61 358.58,298.23 366.04,333.08" class="edge-bg"/><path d="M303.51,191.29 C310.38,198.23 316.92,205.92 322,214 345.05,250.61 358.58,298.23 366.04,333.08" class="edge"/><polygon class="arrow" points="369.5,332.02 368,342.83 362.43,333.44"/></g>
+    <g class="gray"><path d="M504.72,419.34 C484.36,431.75 461.58,445.63 440.82,458.28" class="edge-bg"/><path d="M504.72,419.34 C484.36,431.75 461.58,445.63 440.82,458.28" class="edge"/><polygon class="arrow" points="442.89,461.24 432.22,463.52 439.14,455.08"/></g>
+    <g class="gray"><path d="M222.17,419.34 C246.27,431.98 273.27,446.15 297.75,458.99" class="edge-bg"/><path d="M222.17,419.34 C246.27,431.98 273.27,446.15 297.75,458.99" class="edge"/><polygon class="arrow" points="299.36,455.76 306.8,463.74 296.01,462.15"/></g>
+    <g class="gray"><path d="M374,415.21 C374,426.58 374,439.51 374,451.77" class="edge-bg"/><path d="M374,415.21 C374,426.58 374,439.51 374,451.77" class="edge"/><polygon class="arrow" points="377.61,451.47 374,461.77 370.4,451.47"/></g>
+    <g class="gray"><path d="M374,534.29 C374,544.43 374,555.78 374,566.66" class="edge-bg"/><path d="M374,534.29 C374,544.43 374,555.78 374,566.66" class="edge"/><polygon class="arrow" points="377.61,566.32 374,576.62 370.4,566.32"/></g>
+    <g class="gray"><path d="M339.46,649.25 C315.56,672.25 283.53,703.09 257.69,727.97" class="edge-bg"/><path d="M339.46,649.25 C315.56,672.25 283.53,703.09 257.69,727.97" class="edge"/><polygon class="arrow" points="260.51,730.25 250.59,734.8 255.51,725.06"/></g>
+    <g class="gray"><path d="M450,649.34 C462.98,657.19 475.61,666.41 486,676.99 499.23,690.46 509.72,708.23 517.55,724.69" class="edge-bg"/><path d="M450,649.34 C462.98,657.19 475.61,666.41 486,676.99 499.23,690.46 509.72,708.23 517.55,724.69" class="edge"/><polygon class="arrow" points="520.76,723.03 521.65,733.9 514.17,725.96"/></g>
+    <rect fill="var(--cluster)" x="289.5" y="285" width="107" height="34" rx="8"/><text x="343" y="307.6" class="head">Eval loop</text>
+    <g class="ink"><rect class="node" x="76" y="4" width="170" height="68" rx="14"/><circle class="well" cx="107" cy="38" r="20"/><use xlink:href="#i-search" transform="translate(93.8,24.8) scale(.55)"/><text x="182" y="44" class="main">User query</text></g>
+    <g class="blue"><rect class="node" x="156" y="123" width="212" height="68" rx="14"/><circle class="well" cx="187" cy="157" r="20"/><use xlink:href="#i-search" transform="translate(173.8,143.8) scale(.55)"/><text x="283" y="163" class="main">TF-IDF retriever</text></g>
+    <g class="ink"><rect class="node" x="273.5" y="0" width="181" height="76" rx="14"/><circle class="well" cx="304.5" cy="38" r="20"/><use xlink:href="#i-db" transform="translate(291.3,24.8) scale(.55)"/><text x="385" y="32.5" class="main">Corpus with</text><text x="385" y="55.5" class="sub">source IDs</text></g>
+    <g class="green"><rect class="node" x="28.5" y="343" width="245" height="76" rx="14"/><circle class="well" cx="59.5" cy="381" r="20"/><use xlink:href="#i-check" transform="translate(46.3,367.8) scale(.55)"/><text x="172" y="375.5" class="main">Grounded answer</text><text x="172" y="398.5" class="sub">with inline citations</text></g>
+    <g class="blue"><rect class="node" x="301" y="347" width="146" height="68" rx="14"/><circle class="well" cx="332" cy="381" r="20"/><use xlink:href="#i-stack" transform="translate(318.8,367.8) scale(.55)"/><text x="395" y="387" class="main">Refusal</text></g>
+    <g class="ink"><rect class="node" x="474.5" y="343" width="183" height="76" rx="14"/><circle class="well" cx="505.5" cy="381" r="20"/><use xlink:href="#i-doc" transform="translate(492.3,367.8) scale(.55)"/><text x="587" y="375.5" class="main">20 scenarios</text><text x="587" y="398.5" class="sub">4 categories</text></g>
+    <g class="green"><rect class="node" x="283" y="466" width="182" height="68" rx="14"/><circle class="well" cx="314" cy="500" r="20"/><use xlink:href="#i-scale" transform="translate(300.8,486.8) scale(.55)"/><text x="395" y="506" class="main">Eval harness</text></g>
+    <g class="amber"><rect class="node" x="283" y="580.99" width="182" height="68" rx="14"/><circle class="well" cx="314" cy="614.99" r="20"/><use xlink:href="#i-split" transform="translate(300.8,601.79) scale(.55)"/><text x="395" y="620.99" class="main">Deploy gate</text></g>
+    <g class="green"><rect class="node" x="70.5" y="737.99" width="285" height="68" rx="14"/><circle class="well" cx="101.5" cy="771.99" r="20"/><use xlink:href="#i-check" transform="translate(88.3,758.79) scale(.55)"/><text x="234" y="777.99" class="main">exit 0: cleared to deploy</text></g>
+    <g class="green"><rect class="node" x="382" y="737.99" width="306" height="68" rx="14"/><circle class="well" cx="413" cy="771.99" r="20"/><use xlink:href="#i-check" transform="translate(399.8,758.79) scale(.55)"/><text x="556" y="777.99" class="main">exit 1: fix before deploying</text></g>
+    <g class="gray"><rect class="pill" x="217" y="218" width="99" height="51" rx="10"/><text x="266.5" y="238.6" class="badge">scores &gt;=</text><text x="266.5" y="259.6" class="badge">threshold</text></g>
+    <g class="gray"><rect class="pill" x="352.31" y="228.5" width="150" height="30" rx="10"/><text x="427.31" y="249.1" class="badge">nothing relevant</text></g>
+    <g class="gray"><rect class="pill" x="311.92" y="680.99" width="164" height="30" rx="10"/><text x="393.92" y="701.59" class="badge">all thresholds pass</text></g>
+    <g class="gray"><rect class="pill" x="516.49" y="680.99" width="157" height="30" rx="10"/><text x="594.99" y="701.59" class="badge">any category fails</text></g>
+  </g>
+</svg>

@@ -1,10 +1,8 @@
-# rag-agent-evals
+# Evaluating a RAG agent before deployment
 
-A fully local, dependency-light demo of the **eval-before-deploy lifecycle
-for a RAG agent**: a grounded question-answering agent with mandatory inline
-citations and refusal behavior, a 20-scenario eval suite across four
-categories, and a deploy gate that only clears the agent when every category
-passes its threshold.
+Run 20 scenarios against a local question-answering agent that must
+cite its sources or refuse to answer. The evaluation covers four
+categories and requires each one to pass its threshold.
 
 ## What it does and why
 
@@ -54,21 +52,7 @@ local test → eval suite → deploy); see also the
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Q[User query] --> R[TF-IDF retriever]
-    C[(Corpus with<br/>source IDs)] --> R
-    R -->|scores >= threshold| G[Grounded answer<br/>with inline citations]
-    R -->|nothing relevant| REF[Refusal]
-    subgraph Eval loop
-        S[20 scenarios<br/>4 categories] --> H[Eval harness]
-        G --> H
-        REF --> H
-        H --> D{Deploy gate}
-    end
-    D -->|all thresholds pass| OK[exit 0: cleared to deploy]
-    D -->|any category fails| NO[exit 1: fix before deploying]
-```
+![Evaluating a RAG agent before deployment · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
